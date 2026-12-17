@@ -1,11 +1,19 @@
 """Core engine: turns text into an image of YOUR handwriting."""
-import os, json, random, collections
+import collections
+import json
+import os
+import random
+
 import cv2
 import numpy as np
 
+if __package__:
+    from .selection import sel
+else:
+    from selection import sel
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(BASE, "lib")
-exec(open(os.path.join(BASE, "selection.py")).read())   # defines `sel`
 
 TARGET_XH = 24.0
 INK = np.array([38, 36, 100], np.float32)          # navy (RGB)

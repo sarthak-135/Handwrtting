@@ -5,7 +5,6 @@ import os
 import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-from ctypes import windll
 import cv2
 import numpy as np
 from PIL import Image, ImageTk
@@ -13,8 +12,10 @@ from handwriting import render
 
 # Enable high-DPI awareness on Windows for crisp fonts and borders
 try:
+    from ctypes import windll
+
     windll.shcore.SetProcessDpiAwareness(1)
-except Exception:
+except (ImportError, AttributeError, OSError):
     pass
 
 # Theme Colors
